@@ -1,0 +1,14 @@
+{
+  "name": "qa-ia-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reviewed Playwright checks with AI-assisted test case generation",
+  "scripts": {
+    "generate": "node scripts/generate-cases.js",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}
