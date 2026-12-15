@@ -6,7 +6,8 @@
   "description": "Reviewed Playwright checks with AI-assisted test case generation",
   "scripts": {
     "generate": "node scripts/generate-cases.js",
-    "test": "playwright test"
+    "test:validate": "node --test scripts/generate-cases.test.js",
+    "test": "npm run test:validate && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1"

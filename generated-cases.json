@@ -1,5 +1,5 @@
 {
-  "source": "Gemini API (gemini-3.5-flash-lite), reviewed by a human",
+  "source": "Gemini API (gemini-3.5-flash-lite); reviewed in generation-audit.json",
   "reviewed": true,
   "cases": [
     {
@@ -7,11 +7,11 @@
       "steps": [
         {
           "action": "add",
-          "title": "Buy milk"
+          "title": "Buy groceries"
         },
         {
           "action": "expectVisible",
-          "title": "Buy milk"
+          "title": "Buy groceries"
         },
         {
           "action": "expectCount",
@@ -74,11 +74,11 @@
         },
         {
           "action": "add",
-          "title": "Task to clear"
+          "title": "Task to delete"
         },
         {
           "action": "toggle",
-          "title": "Task to clear"
+          "title": "Task to delete"
         },
         {
           "action": "clearCompleted"
@@ -89,7 +89,11 @@
         },
         {
           "action": "expectHidden",
-          "title": "Task to clear"
+          "title": "Task to delete"
+        },
+        {
+          "action": "expectCount",
+          "count": 1
         }
       ]
     }
