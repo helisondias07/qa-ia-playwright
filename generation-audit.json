@@ -1,37 +1,39 @@
 {
-  "generation": {
-    "startedAt": "2026-12-15T00:12:58.140Z",
-    "finishedAt": "2026-12-15T00:12:59.815Z",
-    "provider": "Gemini Developer API",
-    "model": "gemini-3.5-flash-lite",
-    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
-    "httpStatus": 200,
-    "result": "success",
-    "storyFile": "stories/todo.md",
-    "storySha256": "e5b0f754397384d2cd548248fa8089c20594b30273d6cbf8ec634e9674105958",
-    "promptSha256": "10e514a36f3daad9778f43332fca3c63e0800b21047a0bc577d20dd6fe438e98",
-    "responseTextSha256": "cc700a50317f42af49a3ce27d0be424baa5cbd37ec46bac7fc63eb7c2c780da4",
-    "cases": 4,
-    "schemaValidation": {
-      "valid": true,
-      "caseCount": 4
-    },
-    "credential": "GEMINI_API_KEY from OpenBot Vault; value and headers are not recorded",
-    "draftCasesSha256": "a18b9e63ce9d1e8f94c56b4513919ee4f7f6fd13b430fbee339c695924a453ff"
-  },
-  "freeTierCheck": {
-    "checkedAt": "2026-12-15T00:12:58.140Z",
-    "modelPricingUrl": "https://ai.google.dev/gemini-api/docs/pricing",
-    "modelTier": "Gemini 3.5 Flash-Lite Standard input and output listed as Free of charge",
-    "accountProjectUi": "AI Studio API Keys page showed Free tier and Set up billing for the selected project; account, key suffix, and project ID omitted",
-    "requestMode": "Standard generateContent; no paid tools, grounding, or billing setup"
-  },
-  "humanReview": {
-    "status": "approved",
-    "casesSha256": "f28d20baf12f303ecaf3adeaecf686ce6dbed18e2d9aa8558b7e7055794ffd56",
-    "decision": "Approved after reviewing all four generated cases against the user stories.",
-    "reviewer": "Human reviewer (approved in OpenBot review card)",
-    "reviewedAt": "2026-12-15T00:19:45Z",
-    "confirmationSource": "OpenBot review card"
-  }
+    "generation":  {
+                       "startedAt":  "2026-12-15T00:30:47.601Z",
+                       "finishedAt":  "2026-12-15T00:30:50.069Z",
+                       "provider":  "Gemini Developer API",
+                       "model":  "gemini-3.5-flash-lite",
+                       "endpoint":  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+                       "httpStatus":  200,
+                       "result":  "success",
+                       "storyFile":  "stories/todo.md",
+                       "storySha256":  "e5b0f754397384d2cd548248fa8089c20594b30273d6cbf8ec634e9674105958",
+                       "promptSha256":  "10e514a36f3daad9778f43332fca3c63e0800b21047a0bc577d20dd6fe438e98",
+                       "responseTextSha256":  "825c5141b1a14d4ddf367c21841b301bc1f19d48dc9852af51a60e0c7a1327f0",
+                       "draftCasesSha256":  "306d8404d0cd5739ca72449b5307ede039c46499cf3a73f8597355ce408bfe78",
+                       "cases":  4,
+                       "schemaValidation":  {
+                                                "valid":  true,
+                                                "caseCount":  4
+                                            },
+                       "credential":  "GEMINI_API_KEY from OpenBot Vault; value and headers are not recorded"
+                   },
+    "freeTierCheck":  {
+                          "checkedAt":  "2026-12-15T00:30:47.601Z",
+                          "modelPricingUrl":  "https://ai.google.dev/gemini-api/docs/pricing",
+                          "rateLimitsUrl":  "https://ai.google.dev/gemini-api/docs/rate-limits",
+                          "modelTier":  "Gemini 3.5 Flash-Lite Standard Free Tier input and output listed as Free of charge; Paid Tier Standard is billed",
+                          "accountProjectUi":  "AI Studio API Keys page displayed Free tier and Set up billing for the selected project; account, key suffix, and project ID omitted",
+                          "quotaBehavior":  "HTTP 429 stops this run; no retry or paid-model fallback",
+                          "requestMode":  "Standard generateContent only; no paid tools, grounding, retries, billing setup, or paid fallback"
+                      },
+    "humanReview":  {
+                        "status":  "approved",
+                        "casesSha256":  "a4fa6984a2754334be99cc8290bc56fba5e6324c494fa86b5d1fda44a750af85",
+                        "decision":  "Approved all four generated cases against the user stories.",
+                        "reviewer":  "Helison (OpenBot review card)",
+                        "reviewedAt":  "2026-12-15T00:31:46Z",
+                        "confirmationSource":  "OpenBot review card"
+                    }
 }

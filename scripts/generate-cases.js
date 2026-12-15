@@ -5,6 +5,8 @@ import { pathToFileURL } from 'node:url';
 const allowedFilters = new Set(['All', 'Active', 'Completed']);
 const titleActions = new Set(['add', 'toggle', 'expectVisible', 'expectHidden', 'expectCompleted']);
 const allowedActions = new Set([...titleActions, 'filter', 'clearCompleted', 'expectCount']);
+const generationModel = 'gemini-3.5-flash-lite';
+const maxExpectedCount = 1000;
 
 export function validateGeneratedCases(generated) {
   if (!generated || !Array.isArray(generated.cases) || generated.cases.length < 1) {
@@ -27,8 +29,8 @@ export function validateGeneratedCases(generated) {
       if (step.action === 'filter' && !allowedFilters.has(step.value)) {
         throw new Error(`${label} filter.value must be All, Active, or Completed.`);
       }
-      if (step.action === 'expectCount' && (!Number.isInteger(step.count) || step.count < 0)) {
-        throw new Error(`${label} expectCount.count must be a non-negative integer.`);
+      if (step.action === 'expectCount' && (!Number.isInteger(step.count) || step.count < 0 || step.count > maxExpectedCount)) {
+        throw new Error(`${label} expectCount.count must be an integer from 0 to ${maxExpectedCount}.`);
       }
     }
   }
@@ -45,6 +47,9 @@ async function generateCases() {
   if (!args.includes('--confirm-free-tier')) {
     throw new Error('Verify the selected model and project free tier first, then pass --confirm-free-tier.');
   }
+  if (process.env.GEMINI_MODEL && process.env.GEMINI_MODEL !== generationModel) {
+    throw new Error(`This project only allows ${generationModel}; model overrides are disabled to avoid paid fallbacks.`);
+  }
 
   const outputPath = new URL('../generated-cases.json', import.meta.url);
   const auditPath = new URL('../generation-audit.json', import.meta.url);
@@ -59,7 +64,7 @@ async function generateCases() {
 
   const storyText = await readFile(new URL('../stories/todo.md', import.meta.url), 'utf8');
   const storySha256 = sha256(storyText);
-  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+  const model = generationModel;
   const prompt = `Create 4 concise Playwright test cases for this TodoMVC app from the user stories below.\n` +
     `Return only valid JSON matching {"cases":[{"title":"...","steps":[{"action":"add","title":"..."}]}]}.\n` +
     `Allowed actions and fields: add(title), toggle(title), filter(value: Active|Completed|All), clearCompleted(), ` +
@@ -74,8 +79,13 @@ async function generateCases() {
       generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
     }),
   });
+  if (!response.ok) {
+    if (response.status === 429) {
+      throw new Error('Gemini returned HTTP 429. The project/model free-tier quota or rate limit may be exhausted; no retry or paid-model fallback was attempted. Check AI Studio usage before any later manual run.');
+    }
+    throw new Error(`Gemini request failed with HTTP ${response.status}; no retry or paid-model fallback was attempted.`);
+  }
   const body = await response.json();
-  if (!response.ok) throw new Error(`Gemini request failed (${response.status}): ${body.error?.message || 'unknown API error'}`);
   const generatedText = body.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join('');
   if (!generatedText) throw new Error('Gemini returned no test cases.');
 
@@ -114,9 +124,11 @@ async function generateCases() {
     freeTierCheck: {
       checkedAt: startedAt,
       modelPricingUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
-      modelTier: 'Gemini 3.5 Flash-Lite Standard input and output listed as Free of charge',
-      accountProjectUi: 'AI Studio API Keys page showed Free tier and Set up billing for selected project; account, key suffix, and project ID omitted',
-      requestMode: 'Standard generateContent; no paid tools, grounding, or billing setup',
+      rateLimitsUrl: 'https://ai.google.dev/gemini-api/docs/rate-limits',
+      modelTier: 'Gemini 3.5 Flash-Lite Standard Free Tier input and output listed as Free of charge; Paid Tier Standard is billed',
+      accountProjectUi: 'AI Studio API Keys page displayed Free tier and Set up billing for the selected project; account, key suffix, and project ID omitted',
+      quotaBehavior: 'HTTP 429 stops this run; no retry or paid-model fallback',
+      requestMode: 'Standard generateContent only; no paid tools, grounding, retries, billing setup, or paid fallback',
     },
     humanReview: {
       status: 'pending',

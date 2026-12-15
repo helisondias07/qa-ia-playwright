@@ -1,101 +1,93 @@
 {
-  "source": "Gemini API (gemini-3.5-flash-lite); reviewed in generation-audit.json",
-  "reviewed": true,
-  "cases": [
-    {
-      "title": "Add a task",
-      "steps": [
-        {
-          "action": "add",
-          "title": "Buy groceries"
-        },
-        {
-          "action": "expectVisible",
-          "title": "Buy groceries"
-        },
-        {
-          "action": "expectCount",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "title": "Complete a task",
-      "steps": [
-        {
-          "action": "add",
-          "title": "Read a book"
-        },
-        {
-          "action": "toggle",
-          "title": "Read a book"
-        },
-        {
-          "action": "expectCompleted",
-          "title": "Read a book"
-        }
-      ]
-    },
-    {
-      "title": "Filter active tasks",
-      "steps": [
-        {
-          "action": "add",
-          "title": "Active task"
-        },
-        {
-          "action": "add",
-          "title": "Completed task"
-        },
-        {
-          "action": "toggle",
-          "title": "Completed task"
-        },
-        {
-          "action": "filter",
-          "value": "Active"
-        },
-        {
-          "action": "expectVisible",
-          "title": "Active task"
-        },
-        {
-          "action": "expectHidden",
-          "title": "Completed task"
-        }
-      ]
-    },
-    {
-      "title": "Clear completed tasks",
-      "steps": [
-        {
-          "action": "add",
-          "title": "Task to keep"
-        },
-        {
-          "action": "add",
-          "title": "Task to delete"
-        },
-        {
-          "action": "toggle",
-          "title": "Task to delete"
-        },
-        {
-          "action": "clearCompleted"
-        },
-        {
-          "action": "expectVisible",
-          "title": "Task to keep"
-        },
-        {
-          "action": "expectHidden",
-          "title": "Task to delete"
-        },
-        {
-          "action": "expectCount",
-          "count": 1
-        }
-      ]
-    }
-  ]
+    "source":  "Gemini API (gemini-3.5-flash-lite)",
+    "reviewed":  true,
+    "cases":  [
+                  {
+                      "title":  "Add a task",
+                      "steps":  [
+                                    {
+                                        "action":  "add",
+                                        "title":  "Buy milk"
+                                    },
+                                    {
+                                        "action":  "expectVisible",
+                                        "title":  "Buy milk"
+                                    },
+                                    {
+                                        "action":  "expectCount",
+                                        "count":  1
+                                    }
+                                ]
+                  },
+                  {
+                      "title":  "Complete a task",
+                      "steps":  [
+                                    {
+                                        "action":  "add",
+                                        "title":  "Read a book"
+                                    },
+                                    {
+                                        "action":  "toggle",
+                                        "title":  "Read a book"
+                                    },
+                                    {
+                                        "action":  "expectCompleted",
+                                        "title":  "Read a book"
+                                    }
+                                ]
+                  },
+                  {
+                      "title":  "Filter active tasks",
+                      "steps":  [
+                                    {
+                                        "action":  "add",
+                                        "title":  "Task One"
+                                    },
+                                    {
+                                        "action":  "add",
+                                        "title":  "Task Two"
+                                    },
+                                    {
+                                        "action":  "toggle",
+                                        "title":  "Task One"
+                                    },
+                                    {
+                                        "action":  "filter",
+                                        "value":  "Active"
+                                    },
+                                    {
+                                        "action":  "expectHidden",
+                                        "title":  "Task One"
+                                    },
+                                    {
+                                        "action":  "expectVisible",
+                                        "title":  "Task Two"
+                                    }
+                                ]
+                  },
+                  {
+                      "title":  "Clear completed tasks",
+                      "steps":  [
+                                    {
+                                        "action":  "add",
+                                        "title":  "Task A"
+                                    },
+                                    {
+                                        "action":  "toggle",
+                                        "title":  "Task A"
+                                    },
+                                    {
+                                        "action":  "clearCompleted"
+                                    },
+                                    {
+                                        "action":  "expectHidden",
+                                        "title":  "Task A"
+                                    },
+                                    {
+                                        "action":  "expectCount",
+                                        "count":  0
+                                    }
+                                ]
+                  }
+              ]
 }
