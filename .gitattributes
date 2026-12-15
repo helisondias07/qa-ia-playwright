@@ -1,0 +1,2 @@
+# Keep the human-reviewed bytes exact so the review hash matches on every OS.
+generated-cases.json -text

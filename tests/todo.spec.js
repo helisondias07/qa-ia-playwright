@@ -1,8 +1,15 @@
-﻿import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 
-const { reviewed, cases } = JSON.parse(await readFile(new URL('../generated-cases.json', import.meta.url), 'utf8'));
-if (!reviewed) throw new Error('Review generated-cases.json and set reviewed=true before running tests.');
+const casesContent = await readFile(new URL('../generated-cases.json', import.meta.url));
+const { reviewed, cases } = JSON.parse(casesContent.toString('utf8'));
+const generationAudit = JSON.parse(await readFile(new URL('../generation-audit.json', import.meta.url), 'utf8'));
+const casesSha256 = createHash('sha256').update(casesContent).digest('hex');
+const humanReview = generationAudit.humanReview;
+if (!reviewed || humanReview?.status !== 'approved' || !humanReview.reviewer || !humanReview.decision || !humanReview.reviewedAt || humanReview.casesSha256 !== casesSha256) {
+  throw new Error('Human review approval must be recorded and match the generated-cases.json hash before tests run.');
+}
 
 for (const testCase of cases) {
   test(testCase.title, async ({ page }) => {
@@ -43,6 +50,3 @@ for (const testCase of cases) {
     }
   });
 }
-
-
-
