@@ -30,10 +30,25 @@
                       },
     "humanReview":  {
                         "status":  "approved",
-                        "casesSha256":  "a4fa6984a2754334be99cc8290bc56fba5e6324c494fa86b5d1fda44a750af85",
-                        "decision":  "Approved all four generated cases against the user stories.",
+                        "casesSha256":  "6131e9f69cd15162c7dc919e04633ff86ba2d7236c55f90d2065c01315a8d06a",
+                        "decision":  "Approved revised cases, including the active-task-preservation check for Clear completed tasks.",
                         "reviewer":  "Helison (OpenBot review card)",
-                        "reviewedAt":  "2026-12-15T00:31:46Z",
+                        "reviewedAt":  "2026-12-15T00:47:38Z",
                         "confirmationSource":  "OpenBot review card"
-                    }
+                    },
+    "humanRevision":  {
+                          "previousReviewedHash":  "a4fa6984a2754334be99cc8290bc56fba5e6324c494fa86b5d1fda44a750af85",
+                          "previousHumanReview":  {
+                                                      "status":  "approved",
+                                                      "casesSha256":  "a4fa6984a2754334be99cc8290bc56fba5e6324c494fa86b5d1fda44a750af85",
+                                                      "decision":  "Approved all four generated cases against the user stories.",
+                                                      "reviewer":  "Helison (OpenBot review card)",
+                                                      "reviewedAt":  "2026-12-15T00:31:46Z",
+                                                      "confirmationSource":  "OpenBot review card"
+                                                  },
+                          "updatedAt":  "2026-12-15T00:44:58Z",
+                          "reason":  "Blind QA found the clear-completed case did not prove active tasks are preserved.",
+                          "change":  "Added one active task; after clearing one completed task, assert it is hidden, the active task remains visible, and count is 1.",
+                          "reviewApprovedAt":  "2026-12-15T00:47:38Z"
+                      }
 }
